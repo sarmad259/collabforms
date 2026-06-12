@@ -1,0 +1,65 @@
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# ── Virtual Environments ──────────────────────────────────────────────────────
+venv/
+.venv/
+env/
+ENV/
+.env.local
+
+# ── Django ────────────────────────────────────────────────────────────────────
+*.sqlite3
+db.sqlite3
+staticfiles/
+media/
+
+# ── Secrets — NEVER commit real .env files ───────────────────────────────────
+# The .env.example files ARE committed (they contain no secrets)
+FYP_code/backend/.env
+FYP_code/frontend/.env
+Form_automation/backend/.env
+Form_automation/frontend/.env
+
+# ── Node / Frontend ───────────────────────────────────────────────────────────
+node_modules/
+dist/
+.cache/
+.parcel-cache/
+*.log
+npm-debug.log*
+
+# ── IDE ───────────────────────────────────────────────────────────────────────
+.vscode/settings.json
+.idea/
+*.code-workspace
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Large Binary / Dataset Files (keep out of git for size) ──────────────────
+Forms/DatasetUnlabel.zip
+
+# ── Zip archives (project_website.zip is 40MB — use GitHub Releases instead) ─
+project_website.zip
+
+# ── Jupyter checkpoints ───────────────────────────────────────────────────────
+.ipynb_checkpoints/
+
+# ── Build artifacts ───────────────────────────────────────────────────────────
+*.egg-info/
+build/
+htmlcov/
+.coverage
