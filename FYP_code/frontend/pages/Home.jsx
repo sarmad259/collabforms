@@ -20,14 +20,14 @@ const Home = () => {
                     >
                         {/* Badge */}
                         <div className="flex justify-center mb-10">
-                            <span className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white border border-gray-100 text-gray-700 text-sm font-semibold shadow-lg shadow-gray-200/50">
+                            <span className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[var(--card-bg)] border border-[var(--glass-border)] text-[var(--page-text)] text-sm font-semibold shadow-lg shadow-primary-200/20">
                                 <Sparkles className="h-4 w-4 text-amber-400 fill-amber-400" />
                                 <span>Next-Gen University Portal</span>
                             </span>
                         </div>
 
                         {/* Heading */}
-                        <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-7.5xl tracking-tight font-extrabold text-[#0a0a0a] mb-8 leading-[1.1]">
+                        <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-7.5xl tracking-tight font-extrabold text-[var(--page-text)] mb-8 leading-[1.1]">
                             Automate Forms with <br className="hidden sm:block" />
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0ea5e9] to-[#22d3d3]">
                                 Intelligent Agents
@@ -35,7 +35,7 @@ const Home = () => {
                         </h1>
 
                         {/* Subtext */}
-                        <p className="mt-8 max-w-3xl mx-auto text-xl sm:text-lg text-gray-500 mb-12 leading-relaxed font-medium">
+                        <p className="mt-8 max-w-3xl mx-auto text-xl sm:text-lg text-[var(--text-muted)] mb-12 leading-relaxed font-medium">
                             Streamline your academic workflow. Submit, track, and manage requests effortlessly with our AI-powered multi-agent automation system.
                         </p>
                     </motion.div>
@@ -104,9 +104,9 @@ const Home = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: index * 0.1 }}
-                                className="group p-8 md:p-10 bg-white rounded-[2rem] border border-gray-100 hover:border-primary-200 hover:shadow-xl hover:shadow-primary-500/5 transition-all duration-500 hover:-translate-y-1 dark:bg-[#171717] dark:border-white/5 dark:hover:border-primary-500/20"
+                                className="group p-8 md:p-10 bg-[var(--card-bg)] rounded-[2rem] border border-[var(--glass-border)] hover:border-primary-200 hover:shadow-xl hover:shadow-primary-500/5 transition-all duration-500 hover:-translate-y-1 dark:hover:border-primary-500/20"
                             >
-                                <div className="mb-6 text-gray-900 group-hover:text-primary-500 transition-colors duration-300 dark:text-white">
+                                <div className="mb-6 text-[var(--page-text)] group-hover:text-primary-500 transition-colors duration-300">
                                     {feature.icon}
                                 </div>
                                 <h3 className="text-xl font-bold text-[var(--page-text)] mb-3 group-hover:text-primary-500 transition-colors">{feature.title}</h3>
@@ -120,7 +120,7 @@ const Home = () => {
             </section>
 
             {/* FAQ Section */}
-            <section id="faq" className="py-24 bg-gray-50 dark:bg-white/5 scroll-mt-20">
+            <section id="faq" className="py-24 bg-[var(--page-bg)] scroll-mt-20">
                 <div className="max-w-4xl mx-auto px-6 md:px-12">
                     <div className="text-center mb-16">
                         <h2 className="text-4xl font-extrabold text-[var(--page-text)] mb-6">Frequently Asked Questions</h2>
@@ -164,7 +164,7 @@ const Home = () => {
                         initial={{ scale: 0.95, opacity: 0 }}
                         whileInView={{ scale: 1, opacity: 1 }}
                         viewport={{ once: true }}
-                        className="bg-gradient-to-br from-primary-900 via-teal-900 to-black rounded-[3rem] p-12 md:p-20 text-white shadow-2xl shadow-primary-500/20 relative overflow-hidden"
+                        className="bg-gradient-to-br from-primary-600 to-primary-800 rounded-[3rem] p-12 md:p-20 text-white shadow-2xl shadow-primary-500/20 relative overflow-hidden"
                     >
                         {/* Decorative blobs */}
                         <div className="absolute top-0 right-0 w-64 h-64 bg-primary-500 rounded-full blur-[100px] opacity-20" />
@@ -188,7 +188,7 @@ const Home = () => {
             </section>
 
             {/* About Section - Moved to bottom */}
-            <section id="about" className="py-32 bg-gray-50 dark:bg-white/5 scroll-mt-20 border-t border-gray-200 dark:border-white/10">
+            <section id="about" className="py-32 bg-[var(--page-bg)] scroll-mt-20 border-t border-[var(--glass-border)]">
                 <div className="max-w-7xl mx-auto px-6 md:px-12">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                         <motion.div
@@ -212,7 +212,7 @@ const Home = () => {
                             className="relative"
                         >
                             <div className="absolute inset-0 bg-gradient-to-tr from-primary-500/20 to-teal-500/20 rounded-3xl blur-3xl" />
-                            <div className="relative bg-white dark:bg-[#171717] border border-gray-100 dark:border-white/10 rounded-3xl p-8 shadow-2xl">
+                            <div className="relative bg-[var(--card-bg)] border border-[var(--glass-border)] rounded-3xl p-8 shadow-2xl">
                                 <div className="space-y-6">
                                     <div className="flex items-start gap-4">
                                         <div className="p-3 bg-primary-100 text-primary-600 rounded-xl">
