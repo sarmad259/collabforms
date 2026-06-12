@@ -2,19 +2,18 @@
 # Docs: https://render.com/docs/blueprint-spec
 #
 # HOW TO USE:
-# 1. Push your code to GitHub (with this file in FYP_code/backend/)
-# 2. Go to https://dashboard.render.com → New → Blueprint
-# 3. Connect your repository — Render will auto-detect this file
-# 4. Fill in the env var values marked with `sync: false`
+# 1. Connect your repository to Render → Blueprint (https://dashboard.render.com/blueprints)
+# 2. Render will automatically detect this root-level render.yaml file.
+# 3. Enter the environment variables from your Neon database when prompted.
 
 services:
   - type: web
     name: collabforms-api
     runtime: docker                   # Use our Dockerfile
-    dockerfilePath: ./Dockerfile      # Relative to this yaml file
-    region: oregon                    # Choose the nearest region to your users
-    plan: starter                     # $7/month — keeps service alive (no cold starts)
-    # plan: free                      # Alternative: free tier (has cold starts ~50s)
+    rootDir: FYP_code/backend         # Point to the backend directory
+    dockerfilePath: Dockerfile        # Relative to rootDir
+    region: oregon                    # Choose the nearest region (Oregon/Frankfurt/Singapore)
+    plan: free                        # Free tier (starts on demand, sleeps after 15m idle)
 
     # ── Build & Start ─────────────────────────────────────────────────────────
     buildCommand: ""                  # Docker handles the build
@@ -32,8 +31,7 @@ services:
         generateValue: true           # Render auto-generates a secure random key
 
       - key: ALLOWED_HOSTS
-        sync: false                   # Set manually in Render dashboard after first deploy
-        # value: collabforms-api.onrender.com,yourdomain.com
+        sync: false                   # Set to: collabforms-api.onrender.com (or your custom domains)
 
       - key: DB_NAME
         sync: false                   # Paste from Neon dashboard
@@ -43,7 +41,6 @@ services:
         sync: false
       - key: DB_HOST
         sync: false
-        # value: ep-xxxxxx.us-east-2.aws.neon.tech
       - key: DB_PORT
         value: "5432"
       - key: DB_SSLMODE
@@ -55,8 +52,7 @@ services:
         value: "weights.onnx"
 
       - key: CORS_ALLOWED_ORIGINS
-        sync: false                   # Set to: https://collabforms.vercel.app
-        # value: https://collabforms.vercel.app,https://yourdomain.com
+        sync: false                   # Set to: https://collabforms.vercel.app (your Vercel URL)
 
       - key: COOKIE_SAMESITE
         value: "None"                 # Required for cross-domain cookie auth (Vercel → Render)
