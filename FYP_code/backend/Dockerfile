@@ -23,15 +23,9 @@ COPY . .
 # Collect static files for Django admin / whitenoise serving
 RUN python manage.py collectstatic --noinput --settings=Backend.settings
 
-# Expose the default gunicorn port
-EXPOSE 8000
+# Expose the port (Hugging Face Spaces uses 7860)
+EXPOSE 7860
 
 # ── Production server ──────────────────────────────────────────────────────────
-# gunicorn: production WSGI server
-# workers: 2 is safe for a 512MB–1GB RAM instance
-# timeout: extended for ONNX model cold-start inference (~30s first load)
-CMD ["gunicorn", "Backend.wsgi:application", \
-     "--bind", "0.0.0.0:8000", \
-     "--workers", "2", \
-     "--timeout", "120", \
-     "--log-level", "info"]
+# Run migrations automatically, then start gunicorn
+CMD ["sh", "-c", "python manage.py migrate && gunicorn Backend.wsgi:application --bind 0.0.0.0:7860 --workers 2 --timeout 120 --log-level info"]
