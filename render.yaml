@@ -17,7 +17,7 @@ services:
 
     # ── Build & Start ─────────────────────────────────────────────────────────
     buildCommand: ""                  # Docker handles the build
-    startCommand: ""                  # CMD in Dockerfile handles startup
+    startCommand: "python manage.py migrate && gunicorn Backend.wsgi:application --bind 0.0.0.0:8000 --workers 2 --timeout 120"
 
     # ── Health Check ──────────────────────────────────────────────────────────
     healthCheckPath: /                # Django home route
