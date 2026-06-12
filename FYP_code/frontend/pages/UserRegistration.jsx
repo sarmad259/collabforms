@@ -390,20 +390,20 @@ export default function Registration() {
                         <div className="flex flex-col items-center">
                             <div
                                 className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold ${currentStep > index + 1
-                                    ? 'bg-green-600 text-white'
+                                    ? 'bg-primary-600 text-white'
                                     : currentStep === index + 1
-                                        ? 'bg-blue-600 text-white'
-                                        : 'bg-gray-300 text-gray-600'
+                                        ? 'bg-primary-600 text-white'
+                                        : 'bg-gray-300 text-[var(--text-muted)]'
                                     }`}
                             >
                                 {currentStep > index + 1 ? '✓' : index + 1}
                             </div>
-                            <span className="text-xs mt-1 text-gray-600">
+                            <span className="text-xs mt-1 text-[var(--text-muted)]">
                                 {index === 0 ? 'Basic' : index === 1 ? (role === 'admin' ? 'Address' : 'Academic') : 'Address'}
                             </span>
                         </div>
                         {index < totalSteps - 1 && (
-                            <div className={`w-16 h-1 mx-2 ${currentStep > index + 1 ? 'bg-green-600' : 'bg-gray-300'}`}></div>
+                            <div className={`w-16 h-1 mx-2 ${currentStep > index + 1 ? 'bg-primary-600' : 'bg-gray-300'}`}></div>
                         )}
                     </React.Fragment>
                 ))}
@@ -413,30 +413,30 @@ export default function Registration() {
 
     const renderStep1 = () => (
         <>
-            <h2 className="text-xl font-semibold text-gray-800 mb-4">Basic Information</h2>
+            <h2 className="text-xl font-semibold text-[var(--page-text)] mb-4">Basic Information</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">First Name</label>
+                    <label className="block text-sm font-medium text-[var(--page-text)] mb-1">First Name</label>
                     <input
                         type="text"
                         name="first_name"
                         placeholder="First Name"
                         value={userData.first_name}
                         onChange={handleUserChange}
-                        className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.first_name ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                        className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.first_name ? 'border-red-500 focus:ring-red-500' : 'border-[var(--glass-border)] focus:ring-primary-500'
                             }`}
                     />
                     {errors.first_name && <p className="text-red-500 text-xs mt-1">{errors.first_name}</p>}
                 </div>
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
+                    <label className="block text-sm font-medium text-[var(--page-text)] mb-1">Last Name</label>
                     <input
                         type="text"
                         name="last_name"
                         placeholder="Last Name"
                         value={userData.last_name}
                         onChange={handleUserChange}
-                        className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.last_name ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                        className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.last_name ? 'border-red-500 focus:ring-red-500' : 'border-[var(--glass-border)] focus:ring-primary-500'
                             }`}
                     />
                     {errors.last_name && <p className="text-red-500 text-xs mt-1">{errors.last_name}</p>}
@@ -445,27 +445,27 @@ export default function Registration() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                    <label className="block text-sm font-medium text-[var(--page-text)] mb-1">Password</label>
                     <input
                         type="password"
                         name="password"
                         placeholder="••••••••"
                         value={userData.password}
                         onChange={handleUserChange}
-                        className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.password ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                        className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.password ? 'border-red-500 focus:ring-red-500' : 'border-[var(--glass-border)] focus:ring-primary-500'
                             }`}
                     />
                     {errors.password && <p className="text-red-500 text-xs mt-1">{errors.password}</p>}
                 </div>
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Retype Password</label>
+                    <label className="block text-sm font-medium text-[var(--page-text)] mb-1">Retype Password</label>
                     <input
                         type="password"
                         name="retype_password"
                         placeholder="••••••••"
                         value={userData.retype_password}
                         onChange={handleUserChange}
-                        className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.retype_password ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                        className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.retype_password ? 'border-red-500 focus:ring-red-500' : 'border-[var(--glass-border)] focus:ring-primary-500'
                             }`}
                     />
                     {errors.retype_password && <p className="text-red-500 text-xs mt-1">{errors.retype_password}</p>}
@@ -474,12 +474,12 @@ export default function Registration() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Gender</label>
+                    <label className="block text-sm font-medium text-[var(--page-text)] mb-1">Gender</label>
                     <select
                         name="gender"
                         value={userData.gender}
                         onChange={handleUserChange}
-                        className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.gender ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                        className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.gender ? 'border-red-500 focus:ring-red-500' : 'border-[var(--glass-border)] focus:ring-primary-500'
                             }`}
                     >
                         <option value="">Select Gender</option>
@@ -490,13 +490,13 @@ export default function Registration() {
                     {errors.gender && <p className="text-red-500 text-xs mt-1">{errors.gender}</p>}
                 </div>
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Date of Birth</label>
+                    <label className="block text-sm font-medium text-[var(--page-text)] mb-1">Date of Birth</label>
                     <input
                         type="date"
                         name="dob"
                         value={userData.dob}
                         onChange={handleUserChange}
-                        className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.dob ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                        className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.dob ? 'border-red-500 focus:ring-red-500' : 'border-[var(--glass-border)] focus:ring-primary-500'
                             }`}
                     />
                     {errors.dob && <p className="text-red-500 text-xs mt-1">{errors.dob}</p>}
@@ -505,26 +505,26 @@ export default function Registration() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                    <label className="block text-sm font-medium text-[var(--page-text)] mb-1">Email</label>
                     <input
                         type="email"
                         name="email"
                         placeholder="user@gmail.com"
                         value={userData.email}
                         onChange={handleUserChange}
-                        className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.email ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                        className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.email ? 'border-red-500 focus:ring-red-500' : 'border-[var(--glass-border)] focus:ring-primary-500'
                             }`}
                     />
                     {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
                 </div>
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Mobile</label>
+                    <label className="block text-sm font-medium text-[var(--page-text)] mb-1">Mobile</label>
                     <input
                         type="text"
                         name="mobile"
                         value={userData.mobile}
                         onChange={handleUserChange}
-                        className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.mobile ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                        className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.mobile ? 'border-red-500 focus:ring-red-500' : 'border-[var(--glass-border)] focus:ring-primary-500'
                             }`}
                         placeholder="0300-1234567"
                     />
@@ -534,25 +534,25 @@ export default function Registration() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">CNIC</label>
+                    <label className="block text-sm font-medium text-[var(--page-text)] mb-1">CNIC</label>
                     <input
                         type="text"
                         name="cnic"
                         value={userData.cnic}
                         onChange={handleUserChange}
-                        className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.cnic ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                        className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.cnic ? 'border-red-500 focus:ring-red-500' : 'border-[var(--glass-border)] focus:ring-primary-500'
                             }`}
                         placeholder="12345-1234567-1"
                     />
                     {errors.cnic && <p className="text-red-500 text-xs mt-1">{errors.cnic}</p>}
                 </div>
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Blood Group</label>
+                    <label className="block text-sm font-medium text-[var(--page-text)] mb-1">Blood Group</label>
                     <select
                         name="blood_group"
                         value={userData.blood_group}
                         onChange={handleUserChange}
-                        className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.blood_group ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                        className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.blood_group ? 'border-red-500 focus:ring-red-500' : 'border-[var(--glass-border)] focus:ring-primary-500'
                             }`}
                     >
                         <option value="">Select Blood Group</option>
@@ -565,12 +565,12 @@ export default function Registration() {
             </div>
 
             <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Nationality</label>
+                <label className="block text-sm font-medium text-[var(--page-text)] mb-1">Nationality</label>
                 <select
                     name="nationality"
                     value={userData.nationality}
                     onChange={handleUserChange}
-                    className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.nationality ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                    className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.nationality ? 'border-red-500 focus:ring-red-500' : 'border-[var(--glass-border)] focus:ring-primary-500'
                         }`}
                 >
                     <option value="">Select Country</option>
@@ -585,15 +585,15 @@ export default function Registration() {
 
     const renderStep2Student = () => (
         <>
-            <h2 className="text-xl font-semibold text-gray-800 mb-4">Academic Information</h2>
+            <h2 className="text-xl font-semibold text-[var(--page-text)] mb-4">Academic Information</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Campus</label>
+                    <label className="block text-sm font-medium text-[var(--page-text)] mb-1">Campus</label>
                     <select
                         name="campus"
                         value={studentData.campus}
                         onChange={handleStudentChange}
-                        className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.campus ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                        className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.campus ? 'border-red-500 focus:ring-red-500' : 'border-[var(--glass-border)] focus:ring-primary-500'
                             }`}
                     >
                         {campusOptions.map((c) => (
@@ -603,12 +603,12 @@ export default function Registration() {
                     {errors.campus && <p className="text-red-500 text-xs mt-1">{errors.campus}</p>}
                 </div>
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Program</label>
+                    <label className="block text-sm font-medium text-[var(--page-text)] mb-1">Program</label>
                     <select
                         name="program"
                         value={studentData.program}
                         onChange={handleStudentChange}
-                        className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.program ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                        className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.program ? 'border-red-500 focus:ring-red-500' : 'border-[var(--glass-border)] focus:ring-primary-500'
                             }`}
                     >
                         {programOptions.map((p) => (
@@ -621,12 +621,12 @@ export default function Registration() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Degree</label>
+                    <label className="block text-sm font-medium text-[var(--page-text)] mb-1">Degree</label>
                     <select
                         name="degree"
                         value={studentData.degree}
                         onChange={handleStudentChange}
-                        className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.degree ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                        className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.degree ? 'border-red-500 focus:ring-red-500' : 'border-[var(--glass-border)] focus:ring-primary-500'
                             }`}
                     >
                         {degreeOptions.map((d) => (
@@ -636,7 +636,7 @@ export default function Registration() {
                     {errors.degree && <p className="text-red-500 text-xs mt-1">{errors.degree}</p>}
                 </div>
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Batch</label>
+                    <label className="block text-sm font-medium text-[var(--page-text)] mb-1">Batch</label>
                     <input
                         type="text"
                         name="batch"
@@ -644,7 +644,7 @@ export default function Registration() {
                         onChange={handleBatchChange}
                         maxLength={4}
                         placeholder="2024"
-                        className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.batch ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                        className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.batch ? 'border-red-500 focus:ring-red-500' : 'border-[var(--glass-border)] focus:ring-primary-500'
                             }`}
                     />
                     {errors.batch && <p className="text-red-500 text-xs mt-1">{errors.batch}</p>}
@@ -659,21 +659,21 @@ export default function Registration() {
 
     const renderAddressStep = () => (
         <>
-            <h2 className="text-xl font-semibold text-gray-800 mb-4">Address Information</h2>
+            <h2 className="text-xl font-semibold text-[var(--page-text)] mb-4">Address Information</h2>
 
             {/* Permanent Address */}
             <div className="mb-6">
-                <h3 className="text-md font-semibold text-gray-700 mb-3">Permanent Address</h3>
+                <h3 className="text-md font-semibold text-[var(--page-text)] mb-3">Permanent Address</h3>
                 <div className="space-y-4">
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">Address</label>
+                        <label className="block text-sm font-medium text-[var(--page-text)] mb-1">Address</label>
                         <textarea
                             name="address"
                             value={addressData.permanent.address}
                             onChange={(e) => handleAddressChange('permanent', e)}
                             rows={2}
                             placeholder="Street address"
-                            className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.permanent_address ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                            className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.permanent_address ? 'border-red-500 focus:ring-red-500' : 'border-[var(--glass-border)] focus:ring-primary-500'
                                 }`}
                         />
                         {errors.permanent_address && <p className="text-red-500 text-xs mt-1">{errors.permanent_address}</p>}
@@ -681,27 +681,27 @@ export default function Registration() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-1">City</label>
+                            <label className="block text-sm font-medium text-[var(--page-text)] mb-1">City</label>
                             <input
                                 type="text"
                                 name="city"
                                 value={addressData.permanent.city}
                                 onChange={(e) => handleAddressChange('permanent', e)}
                                 placeholder="City"
-                                className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.permanent_city ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                                className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.permanent_city ? 'border-red-500 focus:ring-red-500' : 'border-[var(--glass-border)] focus:ring-primary-500'
                                     }`}
                             />
                             {errors.permanent_city && <p className="text-red-500 text-xs mt-1">{errors.permanent_city}</p>}
                         </div>
                         <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-1">Province</label>
+                            <label className="block text-sm font-medium text-[var(--page-text)] mb-1">Province</label>
                             <input
                                 type="text"
                                 name="province"
                                 value={addressData.permanent.province}
                                 onChange={(e) => handleAddressChange('permanent', e)}
                                 placeholder="Province/State"
-                                className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.permanent_province ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                                className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.permanent_province ? 'border-red-500 focus:ring-red-500' : 'border-[var(--glass-border)] focus:ring-primary-500'
                                     }`}
                             />
                             {errors.permanent_province && <p className="text-red-500 text-xs mt-1">{errors.permanent_province}</p>}
@@ -710,27 +710,27 @@ export default function Registration() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-1">Country</label>
+                            <label className="block text-sm font-medium text-[var(--page-text)] mb-1">Country</label>
                             <input
                                 type="text"
                                 name="country"
                                 value={addressData.permanent.country}
                                 onChange={(e) => handleAddressChange('permanent', e)}
                                 placeholder="Country"
-                                className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.permanent_country ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                                className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.permanent_country ? 'border-red-500 focus:ring-red-500' : 'border-[var(--glass-border)] focus:ring-primary-500'
                                     }`}
                             />
                             {errors.permanent_country && <p className="text-red-500 text-xs mt-1">{errors.permanent_country}</p>}
                         </div>
                         <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-1">Postal Code</label>
+                            <label className="block text-sm font-medium text-[var(--page-text)] mb-1">Postal Code</label>
                             <input
                                 type="text"
                                 name="postal_code"
                                 value={addressData.permanent.postal_code}
                                 onChange={(e) => handleAddressChange('permanent', e)}
                                 placeholder="Postal Code"
-                                className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.permanent_postal_code ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                                className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.permanent_postal_code ? 'border-red-500 focus:ring-red-500' : 'border-[var(--glass-border)] focus:ring-primary-500'
                                     }`}
                             />
                             {errors.permanent_postal_code && <p className="text-red-500 text-xs mt-1">{errors.permanent_postal_code}</p>}
@@ -746,26 +746,26 @@ export default function Registration() {
                         type="checkbox"
                         checked={sameAddress}
                         onChange={handleSameAddressChange}
-                        className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                        className="w-4 h-4 text-primary-600 border-[var(--glass-border)] rounded focus:ring-primary-500"
                     />
-                    <span className="text-sm font-medium text-gray-700">Current address is same as permanent address</span>
+                    <span className="text-sm font-medium text-[var(--page-text)]">Current address is same as permanent address</span>
                 </label>
             </div>
 
             {/* Current Address */}
             {!sameAddress && (
                 <div>
-                    <h3 className="text-md font-semibold text-gray-700 mb-3">Current Address</h3>
+                    <h3 className="text-md font-semibold text-[var(--page-text)] mb-3">Current Address</h3>
                     <div className="space-y-4">
                         <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-1">Address</label>
+                            <label className="block text-sm font-medium text-[var(--page-text)] mb-1">Address</label>
                             <textarea
                                 name="address"
                                 value={addressData.current.address}
                                 onChange={(e) => handleAddressChange('current', e)}
                                 rows={2}
                                 placeholder="Street address"
-                                className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.current_address ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                                className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.current_address ? 'border-red-500 focus:ring-red-500' : 'border-[var(--glass-border)] focus:ring-primary-500'
                                     }`}
                             />
                             {errors.current_address && <p className="text-red-500 text-xs mt-1">{errors.current_address}</p>}
@@ -773,27 +773,27 @@ export default function Registration() {
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">City</label>
+                                <label className="block text-sm font-medium text-[var(--page-text)] mb-1">City</label>
                                 <input
                                     type="text"
                                     name="city"
                                     value={addressData.current.city}
                                     onChange={(e) => handleAddressChange('current', e)}
                                     placeholder="City"
-                                    className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.current_city ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                                    className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.current_city ? 'border-red-500 focus:ring-red-500' : 'border-[var(--glass-border)] focus:ring-primary-500'
                                         }`}
                                 />
                                 {errors.current_city && <p className="text-red-500 text-xs mt-1">{errors.current_city}</p>}
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">Province</label>
+                                <label className="block text-sm font-medium text-[var(--page-text)] mb-1">Province</label>
                                 <input
                                     type="text"
                                     name="province"
                                     value={addressData.current.province}
                                     onChange={(e) => handleAddressChange('current', e)}
                                     placeholder="Province/State"
-                                    className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.current_province ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                                    className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.current_province ? 'border-red-500 focus:ring-red-500' : 'border-[var(--glass-border)] focus:ring-primary-500'
                                         }`}
                                 />
                                 {errors.current_province && <p className="text-red-500 text-xs mt-1">{errors.current_province}</p>}
@@ -802,27 +802,27 @@ export default function Registration() {
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">Country</label>
+                                <label className="block text-sm font-medium text-[var(--page-text)] mb-1">Country</label>
                                 <input
                                     type="text"
                                     name="country"
                                     value={addressData.current.country}
                                     onChange={(e) => handleAddressChange('current', e)}
                                     placeholder="Country"
-                                    className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.current_country ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                                    className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.current_country ? 'border-red-500 focus:ring-red-500' : 'border-[var(--glass-border)] focus:ring-primary-500'
                                         }`}
                                 />
                                 {errors.current_country && <p className="text-red-500 text-xs mt-1">{errors.current_country}</p>}
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">Postal Code</label>
+                                <label className="block text-sm font-medium text-[var(--page-text)] mb-1">Postal Code</label>
                                 <input
                                     type="text"
                                     name="postal_code"
                                     value={addressData.current.postal_code}
                                     onChange={(e) => handleAddressChange('current', e)}
                                     placeholder="Postal Code"
-                                    className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.current_postal_code ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'
+                                    className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${errors.current_postal_code ? 'border-red-500 focus:ring-red-500' : 'border-[var(--glass-border)] focus:ring-primary-500'
                                         }`}
                                 />
                                 {errors.current_postal_code && <p className="text-red-500 text-xs mt-1">{errors.current_postal_code}</p>}
@@ -835,20 +835,20 @@ export default function Registration() {
     );
 
     return (
-        <div className="min-h-screen bg-gray-50 py-5 px-4">
+        <div className="min-h-screen bg-[var(--page-bg)] py-5 px-4">
             <div className="max-w-3xl mx-auto">
-                <div className="bg-white rounded-lg shadow-lg p-8">
+                <div className="bg-[var(--card-bg)] rounded-lg shadow-lg p-8 border border-[var(--glass-border)] dark:border-white/5">
                     <ArrowLeft
                         onClick={() => navigate('/admin')}
-                        className="cursor-pointer"
+                        className="cursor-pointer text-[var(--page-text)]"
                     />
                     <div className="text-center mb-3">
-                        <h1 className="text-3xl font-bold text-gray-900">Registration Form</h1>
-                        <p className="text-gray-600 mt-2">Create a New Account</p>
+                        <h1 className="text-3xl font-bold text-[var(--page-text)]">Registration Form</h1>
+                        <p className="text-[var(--text-muted)] mt-2">Create a New Account</p>
                     </div>
                     {/* Role Selection */}
                     <div className="mb-6">
-                        <label className="block text-lg font-medium text-gray-700 mb-3">Select User Type</label>
+                        <label className="block text-lg font-medium text-[var(--page-text)] mb-3">Select User Type</label>
                         <div className="flex gap-4">
                             <label className="flex items-center space-x-2 cursor-pointer">
                                 <input
@@ -856,9 +856,9 @@ export default function Registration() {
                                     name="role"
                                     checked={role === 'admin'}
                                     onChange={() => handleRoleChange('admin')}
-                                    className="w-4 h-4 text-blue-600"
+                                    className="w-4 h-4 text-primary-600"
                                 />
-                                <span className="text-sm font-medium">Admin</span>
+                                <span className="text-sm font-medium text-[var(--page-text)]">Admin</span>
                             </label>
                             <label className="flex items-center space-x-2 cursor-pointer">
                                 <input
@@ -866,9 +866,9 @@ export default function Registration() {
                                     name="role"
                                     checked={role === 'student'}
                                     onChange={() => handleRoleChange('student')}
-                                    className="w-4 h-4 text-blue-600"
+                                    className="w-4 h-4 text-primary-600"
                                 />
-                                <span className="text-sm font-medium">Student</span>
+                                <span className="text-sm font-medium text-[var(--page-text)]">Student</span>
                             </label>
                         </div>
                     </div>
@@ -888,7 +888,7 @@ export default function Registration() {
                                 <button
                                     type="button"
                                     onClick={handlePrevious}
-                                    className="px-6 py-2 border border-gray-300 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition"
+                                    className="px-6 py-2 border border-[var(--glass-border)] rounded-lg font-medium text-[var(--page-text)] hover:bg-[var(--glass-bg)] transition dark:border-white/10"
                                 >
                                     Previous
                                 </button>
@@ -898,7 +898,7 @@ export default function Registration() {
                                 <button
                                     type="button"
                                     onClick={handleNext}
-                                    className="ml-auto px-6 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition"
+                                    className="ml-auto px-6 py-2 bg-primary-600 text-white rounded-lg font-medium hover:bg-primary-700 transition"
                                 >
                                     Next
                                 </button>
@@ -906,7 +906,7 @@ export default function Registration() {
                                 <button
                                     type="submit"
                                     disabled={loading}
-                                    className="ml-auto px-6 py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 disabled:bg-gray-400 transition"
+                                    className="ml-auto px-6 py-2 bg-primary-500 text-white rounded-lg font-medium hover:bg-primary-600 disabled:opacity-50 transition"
                                 >
                                     {loading ? 'Submitting...' : 'Submit'}
                                 </button>

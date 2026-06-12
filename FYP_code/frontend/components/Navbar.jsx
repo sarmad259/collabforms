@@ -58,7 +58,7 @@ const Navbar = ({ role, setRole }) => {
                     animate={{ width: isExpanded ? 80 : 56 }}
                     transition={{ type: "spring", stiffness: 300, damping: 30 }}
                     className={`
-                        bg-white/90 backdrop-blur-md border border-gray-100
+                        bg-[var(--card-bg)]/90 backdrop-blur-md border border-gray-100
                         rounded-2xl shadow-[0_0_40px_rgba(0,0,0,0.05)]
                         py-6
                         no-scrollbar
@@ -75,7 +75,7 @@ const Navbar = ({ role, setRole }) => {
                                 mb-3 w-8 h-8
                                 flex items-center justify-center
                                 rounded-full
-                                bg-white dark:bg-[#171717]
+                                bg-[var(--card-bg)] dark:bg-[#171717]
                                 border border-gray-100 dark:border-white/10
                                 shadow-md
                                 hover:scale-110
@@ -123,7 +123,7 @@ const Navbar = ({ role, setRole }) => {
                                                                 absolute left-full top-1/2
                                                                 -translate-y-1/2 ml-3
                                                                 px-3 py-1.5 rounded-xl
-                                                                bg-white dark:bg-[#262626]
+                                                                bg-[var(--card-bg)] dark:bg-[#262626]
                                                                 border border-gray-100 dark:border-white/10
                                                                 shadow-lg
                                                                 text-primary-600 dark:text-primary-400
@@ -150,10 +150,10 @@ const Navbar = ({ role, setRole }) => {
                                                 <div className="
                                                     flex items-center justify-center
                                                     w-14 h-14 rounded-2xl
-                                                    bg-gray-50 text-gray-400
+                                                    bg-[var(--page-bg)] text-gray-400
                                                     hover:bg-primary-400 hover:text-white
                                                     transition-all duration-300
-                                                    dark:bg-white/5 dark:text-gray-500
+                                                    dark:bg-[var(--card-bg)]/5 dark:text-gray-500
                                                 ">
                                                     <LogIn size={24} />
                                                 </div>
@@ -162,7 +162,7 @@ const Navbar = ({ role, setRole }) => {
                                                     absolute left-full top-1/2
                                                     -translate-y-1/2 ml-3
                                                     px-3 py-1.5 rounded-xl
-                                                    bg-white dark:bg-[#262626]
+                                                    bg-[var(--card-bg)] dark:bg-[#262626]
                                                     border border-gray-100 dark:border-white/10
                                                     shadow-lg
                                                     text-primary-600 dark:text-primary-400
@@ -182,7 +182,7 @@ const Navbar = ({ role, setRole }) => {
                                                     bg-red-50 text-red-400
                                                     hover:bg-red-500 hover:text-white
                                                     transition-all duration-300
-                                                    dark:bg-white/5
+                                                    dark:bg-[var(--card-bg)]/5
                                                 ">
                                                     <LogOut size={24} />
                                                 </div>
@@ -191,7 +191,7 @@ const Navbar = ({ role, setRole }) => {
                                                     absolute left-full top-1/2
                                                     -translate-y-1/2 ml-3
                                                     px-3 py-1.5 rounded-xl
-                                                    bg-white dark:bg-[#262626]
+                                                    bg-[var(--card-bg)] dark:bg-[#262626]
                                                     border border-gray-100 dark:border-white/10
                                                     shadow-lg
                                                     text-red-500
@@ -212,7 +212,7 @@ const Navbar = ({ role, setRole }) => {
                 </motion.nav>
 
                 {/* Mobile Bottom Bar */}
-                <div className="fixed bottom-0 left-0 w-full bg-white/90 backdrop-blur-xl border-t border-gray-200 md:hidden z-50 px-6 py-4 flex justify-between items-center dark:bg-[#171717]/90 dark:border-white/10">
+                <div className="fixed bottom-0 left-0 w-full bg-[var(--card-bg)]/90 backdrop-blur-xl border-t border-[var(--glass-border)] md:hidden z-50 px-6 py-4 flex justify-between items-center dark:bg-[#171717]/90 dark:border-white/10">
                     {visibleItems.map((item) => {
                         const isActive = location.pathname === item.path;
                         const Icon = item.icon;

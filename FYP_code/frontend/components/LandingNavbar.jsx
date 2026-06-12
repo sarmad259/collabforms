@@ -32,7 +32,7 @@ const LandingNavbar = () => {
                         mx-auto rounded-full px-6 py-3 flex items-center justify-between
                         transition-all duration-300
                         ${isScrolled
-                            ? 'bg-white/80 backdrop-blur-md border border-gray-200 shadow-lg dark:bg-black/80 dark:border-white/10'
+                            ? 'bg-[var(--card-bg)]/80 backdrop-blur-md border border-[var(--glass-border)] shadow-lg dark:bg-black/80 dark:border-white/10'
                             : 'bg-transparent border-transparent'
                         }
                     `}
@@ -53,7 +53,7 @@ const LandingNavbar = () => {
                             <button
                                 key={item}
                                 onClick={() => scrollToSection(item.toLowerCase())}
-                                className="text-sm font-medium text-gray-600 hover:text-primary-500 transition-colors dark:text-gray-300"
+                                className="text-sm font-medium text-[var(--text-muted)] hover:text-primary-500 transition-colors dark:text-gray-300"
                             >
                                 {item}
                             </button>
@@ -64,7 +64,7 @@ const LandingNavbar = () => {
                     <div className="flex items-center gap-4">
                         <button
                             onClick={toggleTheme}
-                            className="p-2 rounded-full text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-white/10 transition-colors"
+                            className="p-2 rounded-full text-gray-500 hover:bg-[var(--glass-bg)] dark:text-gray-400 dark:hover:bg-[var(--card-bg)]/10 transition-colors"
                             aria-label="Toggle Theme"
                         >
                             <Palette size={20} />
