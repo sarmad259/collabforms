@@ -68,7 +68,7 @@ const Login = ({ setRole }) => {
             {/* Animated Background Elements */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
                 <div className="absolute top-[-10%] left-[-10%] w-[600px] h-[600px] bg-primary-600 rounded-full blur-[120px] opacity-20 animate-blob" style={{ opacity: 'var(--blob-opacity)' }} />
-                <div className="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-teal-600 rounded-full blur-[120px] opacity-20 animate-blob animation-delay-2000" style={{ opacity: 'var(--blob-opacity)' }} />
+                <div className="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-primary-600 rounded-full blur-[120px] opacity-20 animate-blob animation-delay-2000" style={{ opacity: 'var(--blob-opacity)' }} />
                 <div className="absolute top-[40%] left-[40%] w-[500px] h-[500px] bg-blue-600 rounded-full blur-[120px] opacity-20 animate-blob animation-delay-4000" style={{ opacity: 'var(--blob-opacity)' }} />
             </div>
 
@@ -90,12 +90,12 @@ const Login = ({ setRole }) => {
                         {/* Unique Composite Logo */}
                         <div className="mb-8 relative group cursor-default">
                             {/* Background Glow */}
-                            <div className="absolute inset-0 bg-teal-500/30 blur-2xl rounded-full transform group-hover:scale-110 transition-transform duration-700" />
+                            <div className="absolute inset-0 bg-primary-500/30 blur-2xl rounded-full transform group-hover:scale-110 transition-transform duration-700" />
 
                             <div className="relative flex items-center justify-center">
                                 {/* Rotating Outer Hexagon */}
                                 <div className="absolute inset-0 animate-spin-slow opacity-80">
-                                    <Hexagon className="h-32 w-32 text-teal-500/50" strokeWidth={1} />
+                                    <Hexagon className="h-32 w-32 text-primary-500/50" strokeWidth={1} />
                                 </div>
                                 {/* Static Inner Hexagon */}
                                 <Hexagon className="h-32 w-32 text-teal-400 relative z-10 drop-shadow-[0_0_15px_rgba(45,212,191,0.5)] transform -rotate-12 group-hover:rotate-0 transition-transform duration-500" strokeWidth={1.5} />
@@ -136,10 +136,10 @@ const Login = ({ setRole }) => {
                     </div>
 
                     {/* Inner Glass Card */}
-                    <div className="w-full max-w-sm border border-gray-300 text-gray-900 bg-white/40 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.05)] rounded-[2rem] p-8 relative z-10">
+                    <div className="w-full max-w-sm border border-[var(--glass-border)] text-[var(--page-text)] bg-white/40 dark:bg-black/30 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.05)] rounded-[2rem] p-8 relative z-10">
                         <div className="mb-8 text-center">
-                            <h3 className="text-2xl font-bold text-gray-900 mb-2">Welcome Back</h3>
-                            <p className="text-gray-500 text-sm">Please enter your details</p>
+                            <h3 className="text-2xl font-bold text-[var(--page-text)] mb-2">Welcome Back</h3>
+                            <p className="text-[var(--text-muted)] text-sm">Please enter your details</p>
                         </div>
 
                         {/* Error Message */}
@@ -154,14 +154,14 @@ const Login = ({ setRole }) => {
                         <form onSubmit={handleSubmit} className="space-y-5">
                             <div className="space-y-1.5">
                                 <div className="relative group">
-                                    <User className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400 group-focus-within:text-teal-600 transition-colors" />
+                                    <User className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[var(--text-muted)] group-focus-within:text-primary-600 transition-colors" />
                                     <input
                                         type="text"
                                         name="username"
                                         value={formData.username}
                                         onChange={handleChange}
                                         placeholder="Username"
-                                        className="w-full bg-white/70 border border-gray-300 text-gray-800 rounded-full px-11 py-3 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 transition-all placeholder:text-gray-400 text-sm"
+                                        className="w-full bg-white/70 dark:bg-black/30 border border-[var(--glass-border)] text-[var(--page-text)] rounded-full px-11 py-3 outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all placeholder:text-[var(--text-muted)] text-sm"
                                         required
                                     />
                                 </div>
@@ -169,26 +169,26 @@ const Login = ({ setRole }) => {
 
                             <div className="space-y-1.5">
                                 <div className="relative group">
-                                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400 group-focus-within:text-teal-600 transition-colors" />
+                                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[var(--text-muted)] group-focus-within:text-primary-600 transition-colors" />
                                     <input
                                         type="password"
                                         name="password"
                                         value={formData.password}
                                         onChange={handleChange}
                                         placeholder="Password"
-                                        className="w-full bg-white/70 border border-gray-300 text-gray-800 rounded-full px-11 py-3 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 transition-all placeholder:text-gray-400 text-sm"
+                                        className="w-full bg-white/70 dark:bg-black/30 border border-[var(--glass-border)] text-[var(--page-text)] rounded-full px-11 py-3 outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all placeholder:text-[var(--text-muted)] text-sm"
                                         required
                                     />
                                 </div>
                                 <div className="flex justify-end pr-2">
-                                    <Link to={`/forgot-password`} className="text-xs font-medium text-teal-600 hover:text-teal-700 transition-colors">Forgot?</Link>
+                                    <Link to={`/forgot-password`} className="text-xs font-medium text-primary-600 hover:text-primary-700 transition-colors">Forgot?</Link>
                                 </div>
                             </div>
 
                             <button
                                 type="submit"
                                 disabled={loading}
-                                className="w-full bg-gradient-to-r from-teal-600 to-blue-600 hover:from-teal-500 hover:to-blue-500 text-white font-semibold py-3 rounded-full shadow-lg shadow-teal-500/20 hover:shadow-teal-500/30 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2 group disabled:opacity-50 disabled:cursor-not-allowed mt-2"
+                                className="w-full bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-500 hover:to-primary-400 text-white font-semibold py-3 rounded-full shadow-lg shadow-primary-500/20 hover:shadow-primary-500/30 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2 group disabled:opacity-50 disabled:cursor-not-allowed mt-2"
                             >
                                 {loading ? (
                                     <>

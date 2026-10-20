@@ -157,8 +157,8 @@ const Detection = () => {
             {/* Background blobs */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
                 <div className="absolute top-[-10%] left-[-10%] w-[600px] h-[600px] bg-primary-600 rounded-full blur-[120px] animate-blob" style={{ opacity: 'var(--blob-opacity)' }} />
-                <div className="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-teal-600 rounded-full blur-[120px] animate-blob animation-delay-2000" style={{ opacity: 'var(--blob-opacity)' }} />
-                <div className="absolute top-[40%] left-[40%] w-[500px] h-[500px] bg-blue-600 rounded-full blur-[120px] animate-blob animation-delay-4000" style={{ opacity: 'var(--blob-opacity)' }} />
+                <div className="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-primary-600 rounded-full blur-[120px] animate-blob animation-delay-2000" style={{ opacity: 'var(--blob-opacity)' }} />
+                <div className="absolute top-[40%] left-[40%] w-[500px] h-[500px] bg-primary-600 rounded-full blur-[120px] animate-blob animation-delay-4000" style={{ opacity: 'var(--blob-opacity)' }} />
             </div>
 
             <motion.div
@@ -172,7 +172,7 @@ const Detection = () => {
                     {/* Header */}
                     <div className="px-8 pt-8 pb-4">
                         <div className="flex items-center gap-3 mb-1">
-                            <div className="p-2.5 bg-gradient-to-br from-teal-500 to-blue-600 rounded-xl shadow-lg shadow-teal-500/20">
+                            <div className="p-2.5 bg-gradient-to-br from-teal-500 to-primary-600 rounded-xl shadow-lg shadow-primary-500/20">
                                 <ScanLine className="h-6 w-6 text-white" />
                             </div>
                             <h1 className="text-2xl font-bold text-[var(--page-text)]">Document Analysis</h1>
@@ -208,8 +208,8 @@ const Detection = () => {
                                 ${preview
                                     ? 'border-[var(--glass-border)] bg-[var(--glass-bg)]'
                                     : isDragging
-                                        ? 'border-teal-500 bg-teal-500/5 scale-[1.01]'
-                                        : 'border-gray-300 dark:border-gray-600 bg-[var(--glass-bg)] hover:border-teal-400 hover:bg-teal-500/5 cursor-pointer'
+                                        ? 'border-primary-500 bg-primary-500/5 scale-[1.01]'
+                                        : 'border-[var(--glass-border)] bg-[var(--glass-bg)] hover:border-primary-400 hover:bg-primary-500/5 cursor-pointer'
                                 }
                             `}
                         >
@@ -231,8 +231,8 @@ const Detection = () => {
                                         exit={{ opacity: 0 }}
                                         className="flex flex-col items-center justify-center py-16 px-6"
                                     >
-                                        <div className="p-4 bg-teal-500/10 rounded-2xl mb-4">
-                                            <Upload className="h-10 w-10 text-teal-500" strokeWidth={1.5} />
+                                        <div className="p-4 bg-primary-500/10 rounded-2xl mb-4">
+                                            <Upload className="h-10 w-10 text-primary-500" strokeWidth={1.5} />
                                         </div>
                                         <h3 className="text-lg font-semibold text-[var(--page-text)] mb-1">
                                             Drop Image Here
@@ -253,7 +253,7 @@ const Detection = () => {
                                         {/* Preview Header */}
                                         <div className="flex items-center justify-between mb-4">
                                             <div className="flex items-center gap-2">
-                                                <FileImage className="h-4 w-4 text-teal-500" />
+                                                <FileImage className="h-4 w-4 text-primary-500" />
                                                 <span className="text-sm font-medium text-[var(--page-text)]">Preview</span>
                                                 <span className="text-xs text-[var(--text-muted)] bg-[var(--glass-bg)] border border-[var(--glass-border)] px-2 py-0.5 rounded-full">
                                                     {meta}
@@ -280,7 +280,7 @@ const Detection = () => {
                                             <button
                                                 onClick={(e) => { e.stopPropagation(); handleDetection(); }}
                                                 disabled={loading}
-                                                className="bg-gradient-to-r from-teal-600 to-blue-600 hover:from-teal-500 hover:to-blue-500 text-white font-semibold py-3 px-8 rounded-full shadow-lg shadow-teal-500/20 hover:shadow-teal-500/30 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 flex items-center gap-2.5 disabled:opacity-50 disabled:cursor-not-allowed"
+                                                className="bg-gradient-to-r from-primary-600 to-primary-600 hover:from-primary-500 hover:to-primary-500 text-white font-semibold py-3 px-8 rounded-full shadow-lg shadow-primary-500/20 hover:shadow-primary-500/30 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 flex items-center gap-2.5 disabled:opacity-50 disabled:cursor-not-allowed"
                                             >
                                                 {loading ? (
                                                     <>
@@ -317,7 +317,7 @@ const Detection = () => {
                                             <h2 className="text-lg font-bold text-[var(--page-text)]">Detection Results</h2>
                                             <button
                                                 onClick={handleCopyJson}
-                                                className="p-2 rounded-lg text-[var(--text-muted)] hover:text-teal-500 hover:bg-teal-500/10 transition-all"
+                                                className="p-2 rounded-lg text-[var(--text-muted)] hover:text-primary-500 hover:bg-primary-500/10 transition-all"
                                                 title="Copy JSON"
                                             >
                                                 {copied ? <Check className="h-4 w-4 text-green-500" /> : <Clipboard className="h-4 w-4" />}
@@ -328,9 +328,9 @@ const Detection = () => {
                                         <div className="grid grid-cols-2 gap-4 mb-5">
                                             <div className="bg-[var(--card-bg)] border border-[var(--glass-border)] rounded-xl p-4 text-center">
                                                 <div className="flex items-center justify-center gap-1.5 mb-1">
-                                                    <Hash className="h-4 w-4 text-teal-500" />
+                                                    <Hash className="h-4 w-4 text-primary-500" />
                                                 </div>
-                                                <div className="text-2xl font-bold text-teal-500">{results.count}</div>
+                                                <div className="text-2xl font-bold text-primary-500">{results.count}</div>
                                                 <div className="text-xs text-[var(--text-muted)] mt-1">Items Found</div>
                                             </div>
                                             <div className="bg-[var(--card-bg)] border border-[var(--glass-border)] rounded-xl p-4 text-center">
